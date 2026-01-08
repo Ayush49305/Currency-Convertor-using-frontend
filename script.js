@@ -1,5 +1,9 @@
 const BASE_URL =
-  "https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies";
+
+
+
+   "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
+
 
   const dropdowns=document.querySelectorAll(".dropdown select");
   const btn=document.querySelector("form button");
@@ -61,22 +65,51 @@ btn.addEventListener("click", async (evt) => {
     `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
 });
 
-
 // btn.addEventListener("click", async (evt) => {
 //   evt.preventDefault();
-//   let amount=document.querySelector(".amount input");
-//   let amtVal=amount.value;
-//   console.log(amtVal);
-//   if(amtVal==="" || amtVal<1){
-//     amtVal=1;
-//     amount.value="1";
+
+//   let amount = document.querySelector(".amount input");
+//   let amtVal = amount.value;
+
+//   if (amtVal === "" || amtVal < 1) {
+//     amtVal = 1;
+//     amount.value = "1";
 //   }
-  
-//   console.log("FROM:", fromCurr.value);
-//   console.log("TO:", toCurr.value);
 
+//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}.json`;
+//   const response = await fetch(URL);
 
-//   const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`;
-//   let response=await fetch(URL);
-//   console.log(response);
+//   if (!response.ok) {
+//     throw new Error("API error");
+//   }
+
+//   const data = await response.json();
+
+//   const rate =
+//     data[fromCurr.value.toLowerCase()][toCurr.value.toLowerCase()];
+
+//   const finalAmount = (amtVal * rate).toFixed(2);
+
+//   document.querySelector(".msg").innerText =
+//     `${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
 // });
+
+
+
+btn.addEventListener("click", async (evt) => {
+  evt.preventDefault();
+  let amount=document.querySelector(".amount input");
+  let amtVal=amount.value;
+  console.log(amtVal);
+  if(amtVal==="" || amtVal<1){
+    amtVal=1;
+    amount.value="1";
+  }
+  
+  const URL = `${BASE_URL}/${fromCurr.value.toLowerCase()}/${toCurr.value.toLowerCase()}.json`;
+  let response=await fetch(URL);
+  let data=await response.json();
+  console.log(data);
+
+  
+});
